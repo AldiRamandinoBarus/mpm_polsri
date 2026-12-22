@@ -152,21 +152,13 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-slate-600">
+        <!-- Desktop Navigation (Publik — Portal Internal /kas & /absen diakses via tautan langsung) -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
           <a href="#beranda" onclick="handleMainNavClick(event, '#beranda')" class="hover:text-navy-900 transition-colors">Beranda</a>
           <a href="#tentang" onclick="handleMainNavClick(event, '#tentang')" class="hover:text-navy-900 transition-colors">Struktur Bercabang</a>
           <a href="#jdih" onclick="handleMainNavClick(event, '#jdih')" class="hover:text-navy-900 transition-colors">Produk Hukum</a>
           <a href="#aspirasi" onclick="handleMainNavClick(event, '#aspirasi')" class="hover:text-navy-900 transition-colors">Kanal Aspirasi</a>
           <a href="#agenda" onclick="handleMainNavClick(event, '#agenda')" class="hover:text-navy-900 transition-colors">Agenda Sidang</a>
-          <a href="/kas" id="nav-link-kas-desktop" onclick="navigateToRoute('/kas', event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-gold-500/40 text-navy-900 hover:bg-navy-900 hover:text-gold-400 font-semibold transition-all">
-            <i data-lucide="wallet" class="w-4 h-4 text-gold-600"></i>
-            <span>Portal Kas</span>
-          </a>
-          <a href="/absen" id="nav-link-absen-desktop" onclick="navigateToRoute('/absen', event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-navy-900 hover:bg-navy-900 hover:text-gold-400 font-semibold transition-all">
-            <i data-lucide="clipboard-check" class="w-4 h-4 text-crimson-700"></i>
-            <span>Absen Piket</span>
-          </a>
         </nav>
 
         <!-- Desktop CTA & Mobile Menu Button -->
@@ -194,20 +186,6 @@
       <a href="#jdih" onclick="handleMainNavClick(event, '#jdih')" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Bank Produk Hukum (JDIH)</a>
       <a href="#aspirasi" onclick="handleMainNavClick(event, '#aspirasi')" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Kanal Aspirasi & Lacak Tiket</a>
       <a href="#agenda" onclick="handleMainNavClick(event, '#agenda')" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Agenda Sidang & Pengawasan</a>
-      <a href="/kas" id="nav-link-kas-mobile" onclick="navigateToRoute('/kas', event)" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold bg-amber-50 border border-gold-500/40 text-navy-900">
-        <span class="flex items-center gap-2">
-          <i data-lucide="wallet" class="w-4 h-4 text-gold-600"></i>
-          <span>Portal Kas (Biro Keuangan)</span>
-        </span>
-        <span class="px-2 py-0.5 rounded-md bg-navy-900 text-gold-400 font-mono text-[10px]">/kas</span>
-      </a>
-      <a href="/absen" id="nav-link-absen-mobile" onclick="navigateToRoute('/absen', event)" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-bold bg-slate-100 border border-slate-300 text-navy-900">
-        <span class="flex items-center gap-2">
-          <i data-lucide="clipboard-check" class="w-4 h-4 text-crimson-700"></i>
-          <span>Absen Piket (Biro Adm & BK)</span>
-        </span>
-        <span class="px-2 py-0.5 rounded-md bg-crimson-700 text-white font-mono text-[10px]">/absen</span>
-      </a>
       <div class="pt-2 border-t border-slate-100">
         <a href="#aspirasi" onclick="handleMainNavClick(event, '#aspirasi', 'kirim')" class="mobile-nav-link w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-crimson-700 text-white text-sm font-semibold">
           <i data-lucide="send" class="w-4 h-4"></i>
@@ -1804,8 +1782,6 @@
             <li><a href="#jdih" onclick="handleMainNavClick(event, '#jdih')" class="hover:text-white transition-colors">Bank Produk Hukum (JDIH)</a></li>
             <li><a href="#aspirasi" onclick="handleMainNavClick(event, '#aspirasi')" class="hover:text-white transition-colors">Kanal Aspirasi & Tiket</a></li>
             <li><a href="#agenda" onclick="handleMainNavClick(event, '#agenda')" class="hover:text-white transition-colors">Agenda Persidangan</a></li>
-            <li><a href="/kas" onclick="navigateToRoute('/kas', event)" class="text-gold-400 hover:text-gold-300 font-semibold transition-colors">Portal Kas (Biro Keuangan)</a></li>
-            <li><a href="/absen" onclick="navigateToRoute('/absen', event)" class="text-gold-400 hover:text-gold-300 font-semibold transition-colors">Absen Piket (Biro Adm & BK)</a></li>
           </ul>
         </div>
 
@@ -4114,26 +4090,17 @@
       const mainPortal = document.getElementById('main-portal-view');
       const kasPortal = document.getElementById('kas-portal-view');
       const absenPortal = document.getElementById('absen-portal-view');
-      const navKasDesktop = document.getElementById('nav-link-kas-desktop');
-      const navAbsenDesktop = document.getElementById('nav-link-absen-desktop');
       const navBackHome = document.getElementById('nav-btn-back-home');
       const navCtaAspirasi = document.getElementById('nav-cta-aspirasi');
       const mobileMenu = document.getElementById('mobile-menu');
 
       if (mobileMenu) mobileMenu.classList.add('hidden');
 
-      const kasInactiveCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-gold-500/40 text-navy-900 hover:bg-navy-900 hover:text-gold-400 font-semibold transition-all';
-      const kasActiveCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-gold-500/60 text-gold-400 font-semibold shadow-sm transition-all';
-      const absenInactiveCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-navy-900 hover:bg-navy-900 hover:text-gold-400 font-semibold transition-all';
-      const absenActiveCls = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-gold-500/60 text-gold-400 font-semibold shadow-sm transition-all';
-
       if (view === 'kas') {
         if (mainPortal) mainPortal.classList.add('hidden');
         if (absenPortal) absenPortal.classList.add('hidden');
         if (kasPortal) kasPortal.classList.remove('hidden');
 
-        if (navKasDesktop) navKasDesktop.className = kasActiveCls;
-        if (navAbsenDesktop) navAbsenDesktop.className = absenInactiveCls;
         if (navBackHome) {
           navBackHome.classList.remove('hidden');
           navBackHome.classList.add('inline-flex');
@@ -4151,8 +4118,6 @@
         if (kasPortal) kasPortal.classList.add('hidden');
         if (absenPortal) absenPortal.classList.remove('hidden');
 
-        if (navKasDesktop) navKasDesktop.className = kasInactiveCls;
-        if (navAbsenDesktop) navAbsenDesktop.className = absenActiveCls;
         if (navBackHome) {
           navBackHome.classList.remove('hidden');
           navBackHome.classList.add('inline-flex');
@@ -4171,8 +4136,6 @@
         if (absenPortal) absenPortal.classList.add('hidden');
         if (mainPortal) mainPortal.classList.remove('hidden');
 
-        if (navKasDesktop) navKasDesktop.className = kasInactiveCls;
-        if (navAbsenDesktop) navAbsenDesktop.className = absenInactiveCls;
         if (navBackHome) {
           navBackHome.classList.add('hidden');
           navBackHome.classList.remove('inline-flex');
