@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Supabase Integration</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+    .success { color: green; }
+    .error { color: red; }
+    button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Test Supabase Integration</h1>
+  
+  <h2>Setup Checklist:</h2>
+  <ol>
+    <li>✅ Supabase project created</li>
+    <li>✅ Database schema deployed</li>
+    <li>✅ supabase-config.js configured with credentials</li>
+    <li>✅ All files in same directory</li>
+  </ol>
+
+  <h2>Test Functions:</h2>
+  <button onclick="testConnection()">1. Test Connection</button>
+  <button onclick="testFetchTickets()">2. Fetch Tickets</button>
+  <button onclick="testFetchKasMembers()">3. Fetch Kas Members</button>
+  <button onclick="testSubmitTicket()">4. Submit Test Ticket</button>
+  
+  <h2>Console Output:</h2>
+  <div id="output"></div>
+
+  <!-- URUTAN PENTING: Supabase Client → Config → API -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-api.js"></script>
+
+  <script>
+    const output = document.getElementById('output');
+
+    function log(message, type = 'info') {
+      const div = document.createElement('div');
+      div.className = type;
+      div.textContent = message;
+      output.appendChild(div);
+      console.log(message);
+    }
+
+    async function testConnection() {
+      output.innerHTML = '';
+      log('Testing Supabase connection...');
+      
+      try {
+        // Check if supabase object exists
+        if (typeof supabase === 'undefined') {
+          throw new Error('Supabase client not initialized. Check supabase-config.js');
+        }
+        
+        // Try to fetch from a table
+        const { data, error } = await supabase
+          .from('legal_documents')
+          .select('count')
+          .limit(1);
+        
+        if (error) throw error;
+        
+        log('✅ Connection successful!', 'success');
+        log('Database is ready to use.', 'success');
+      } catch (error) {
+        log('❌ Connection failed: ' + error.message, 'error');
+      }
+    }
+
+    async function testFetchTickets() {
+      output.innerHTML = '';
+      log('Fetching aspiration tickets...');
+      
+      try {
+        const tickets = await fetchAllTickets(5);
+        log(`✅ Found ${tickets.length} tickets`, 'success');
+        
+        if (tickets.length > 0) {
+          log('\nSample ticket:', 'success');
+          log(JSON.stringify(tickets[0], null, 2), 'success');
+        } else {
+          log('No tickets found. Run migrate-data.js first.', 'info');
+        }
+      } catch (error) {
+        log('❌ Error: ' + error.message, 'error');
+      }
+    }
+
+    async function testFetchKasMembers() {
+      output.innerHTML = '';
+      log('Fetching kas members...');
+      
+      try {
+        const members = await fetchKasMembers();
+        log(`✅ Found ${members.length} members`, 'success');
+        
+        if (members.length > 0) {
+          log('\nSample member:', 'success');
+          log(JSON.stringify(members[0], null, 2), 'success');
+        } else {
+          log('No members found. Run migrate-data.js first.', 'info');
+        }
+      } catch (error) {
+        log('❌ Error: ' + error.message, 'error');
+      }
+    }
+
+    async function testSubmitTicket() {
+      output.innerHTML = '';
+      log('Submitting test ticket...');
+      
+      try {
+        const result = await submitAspiration({
+          isAnonim: false,
+          nama: 'Test User',
+          nim: '062430801999',
+          jurusan: 'Teknik Komputer',
+          kategori: 'Fasilitas Kampus',
+          judul: 'Test Ticket dari Integration Test',
+          deskripsi: 'Ini adalah test ticket untuk memverifikasi integrasi Supabase.'
+        });
+        
+        if (result.success) {
+          log(`✅ Ticket created successfully!`, 'success');
+          log(`Ticket code: ${result.code}`, 'success');
+          log('\nTicket data:', 'success');
+          log(JSON.stringify(result.ticket, null, 2), 'success');
+        } else {
+          log('❌ Failed to create ticket: ' + result.error, 'error');
+        }
+      } catch (error) {
+        log('❌ Error: ' + error.message, 'error');
+      }
+    }
+
+    // Auto-test connection on load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        log('Page loaded. Click buttons above to test functions.');
+      }, 500);
+    });
+  </script>
+</body>
+</html>

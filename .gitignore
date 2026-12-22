@@ -38,3 +38,7 @@ node_modules/
 *.bak
 *.backup
 *_backup.*
+
+# Supabase credentials (JANGAN COMMIT!)
+supabase-config.js
+
