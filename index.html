@@ -731,14 +731,92 @@
        SPA ROUTE VIEW: PORTAL KAS BIRO KEUANGAN MPM POLSRI (/kas)
   ========================================================== -->
   <main id="kas-portal-view" class="hidden min-h-[calc(100vh-5rem)] bg-slate-50 pb-16">
-    <!-- Top Banner & Role Switcher -->
+    <!-- Login Screen -->
+    <div id="kas-login-screen" class="min-h-screen bg-navy-900 flex items-center justify-center p-4">
+      <div class="w-full max-w-md">
+        <!-- Back Button -->
+        <button
+          type="button"
+          onclick="navigateToRoute('/', event)"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs sm:text-sm font-semibold transition-all mb-6"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4 text-gold-400"></i>
+          <span>Kembali ke Beranda</span>
+        </button>
+
+        <!-- Login Card -->
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+          <div class="bg-navy-900 text-white px-6 py-5 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="lock-keyhole" class="w-8 h-8 text-gold-400"></i>
+            </div>
+            <h2 class="font-heading font-extrabold text-xl mb-1">Portal Kas MPM Polsri</h2>
+            <p class="text-xs text-slate-300">Login untuk mengakses sistem kas</p>
+          </div>
+
+          <form id="kas-login-form" onsubmit="handleKasLogin(event)" class="p-6 space-y-4">
+            <div>
+              <label for="kas-login-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Username</label>
+              <input
+                type="text"
+                id="kas-login-username"
+                required
+                autocomplete="username"
+                placeholder="Masukkan username"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-900"
+              />
+            </div>
+
+            <div>
+              <label for="kas-login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Password</label>
+              <input
+                type="password"
+                id="kas-login-password"
+                required
+                autocomplete="current-password"
+                placeholder="Masukkan password"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-900"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white font-semibold shadow-lg transition-all"
+            >
+              <i data-lucide="log-in" class="w-5 h-5"></i>
+              <span>Masuk ke Portal Kas</span>
+            </button>
+
+            <div class="pt-4 border-t border-slate-200">
+              <p class="text-xs text-slate-500 text-center mb-2">Akun Demo:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                  <p class="font-bold text-navy-900">Anggota</p>
+                  <p class="text-slate-600 font-mono">user: anggota</p>
+                  <p class="text-slate-600 font-mono">pass: anggota123</p>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                  <p class="font-bold text-navy-900">Admin</p>
+                  <p class="text-slate-600 font-mono">user: admin</p>
+                  <p class="text-slate-600 font-mono">pass: admin123</p>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content (Hidden until logged in) -->
+    <div id="kas-main-content" class="hidden">
+    <!-- Top Banner -->
     <section class="relative bg-navy-900 text-white overflow-hidden border-b border-gold-500/20">
       <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 24px 24px;"></div>
       <div class="absolute -top-20 -right-20 w-80 h-80 bg-crimson-700/25 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11">
-        <!-- Breadcrumb + Back Button -->
+        <!-- Breadcrumb + Back Button + Logout -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
           <button
             type="button"
@@ -749,47 +827,30 @@
             <span>Kembali ke Beranda</span>
           </button>
 
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-mono text-gold-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Biro Keuangan MPM Polsri • /kas</span>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-mono text-gold-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="kas-logged-role-badge">Biro Keuangan MPM Polsri • /kas</span>
+            </div>
+            <button
+              type="button"
+              onclick="handleKasLogout()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-crimson-700/80 hover:bg-crimson-700 text-white text-[11px] font-semibold transition-all"
+            >
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span>Logout</span>
+            </button>
           </div>
         </div>
 
-        <!-- Title & Role Switcher Row -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="max-w-2xl">
-            <h1 class="font-heading font-extrabold text-2xl sm:text-4xl tracking-tight leading-tight text-white mb-2">
-              Sistem Pembayaran Kas Otomatis & <span class="text-gold-400">Penagih Cerdas</span>
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Portal manajemen iuran kas internal pengurus MPM Polsri — pembayaran QRIS real-time untuk anggota serta dashboard kontrol kolektibilitas dan pengingat WhatsApp otomatis untuk Biro Keuangan.
-            </p>
-          </div>
-
-          <!-- Role Switcher -->
-          <div class="w-full lg:w-auto shrink-0">
-            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Pilih Mode Tampilan:</p>
-            <div class="p-1.5 rounded-2xl bg-navy-950/90 border border-white/15 grid grid-cols-2 gap-1.5 sm:inline-grid">
-              <button
-                type="button"
-                id="btn-kas-role-anggota"
-                onclick="setKasRole('anggota')"
-                class="flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold bg-gold-500 text-navy-950 shadow-md transition-all"
-              >
-                <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
-                <span>Mode Anggota</span>
-              </button>
-              <button
-                type="button"
-                id="btn-kas-role-admin"
-                onclick="setKasRole('admin')"
-                class="flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold text-slate-300 hover:text-white transition-all"
-              >
-                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
-                <span>Mode Admin</span>
-              </button>
-            </div>
-          </div>
+        <!-- Title Row -->
+        <div class="max-w-2xl">
+          <h1 class="font-heading font-extrabold text-2xl sm:text-4xl tracking-tight leading-tight text-white mb-2">
+            Sistem Pembayaran Kas Otomatis & <span class="text-gold-400">Penagih Cerdas</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Portal manajemen iuran kas internal pengurus MPM Polsri — pembayaran QRIS real-time untuk anggota serta dashboard kontrol kolektibilitas dan pengingat WhatsApp otomatis untuk Biro Keuangan.
+          </p>
         </div>
       </div>
     </section>
@@ -1129,6 +1190,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- =========================================================
@@ -4111,7 +4173,13 @@
         }
 
         document.title = 'Portal Kas Biro Keuangan — MPM Polsri';
-        renderKasPortal();
+        
+        // Inisialisasi database user
+        initKasUserDatabase();
+        
+        // Cek autentikasi dan tampilkan konten sesuai status login
+        checkKasAuthentication();
+        
         if (scrollToTop) window.scrollTo({ top: 0, behavior: 'auto' });
       } else if (view === 'absen') {
         if (mainPortal) mainPortal.classList.add('hidden');
@@ -4187,12 +4255,14 @@
     }
 
     function handleMainNavClick(event, anchorHash, aspirasiTab = null) {
+      if (event) event.preventDefault();
+      
       if (aspirasiTab) {
         switchAspirasiTab(aspirasiTab);
       }
 
       if (currentRouteView !== 'home') {
-        if (event) event.preventDefault();
+        // Jika sedang di portal kas/absen, kembali ke home dulu
         const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
         if (isHttp) {
           try {
@@ -4204,12 +4274,160 @@
           window.location.hash = anchorHash || '#beranda';
         }
         applyRouteView('home', { scrollToTop: false, anchorHash });
+      } else {
+        // Sudah di home, langsung scroll ke anchor
+        if (anchorHash) {
+          const target = document.querySelector(anchorHash);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
       }
     }
 
     // ---------------------------------------------------------
     // 10. DATA LAYER: SISTEM KAS BIRO KEUANGAN MPM POLSRI
     // ---------------------------------------------------------
+    // USER AUTHENTICATION DATABASE
+    // ---------------------------------------------------------
+    function initKasUserDatabase() {
+      const dbKey = 'mpm_kas_users_db';
+      const existing = localStorage.getItem(dbKey);
+      
+      if (!existing) {
+        const defaultUsers = [
+          {
+            id: 1,
+            username: 'admin',
+            password: 'admin123',
+            role: 'admin',
+            nama: 'Administrator Kas',
+            createdAt: new Date().toISOString()
+          },
+          {
+            id: 2,
+            username: 'anggota',
+            password: 'anggota123',
+            role: 'anggota',
+            nama: 'Anggota MPM',
+            createdAt: new Date().toISOString()
+          }
+        ];
+        localStorage.setItem(dbKey, JSON.stringify(defaultUsers));
+      }
+    }
+
+    function validateKasLogin(username, password) {
+      const dbKey = 'mpm_kas_users_db';
+      const usersData = localStorage.getItem(dbKey);
+      
+      if (!usersData) {
+        initKasUserDatabase();
+        return validateKasLogin(username, password);
+      }
+      
+      const users = JSON.parse(usersData);
+      const user = users.find(u => u.username === username && u.password === password);
+      
+      return user || null;
+    }
+
+    function handleKasLogin(event) {
+      event.preventDefault();
+      
+      const username = document.getElementById('kas-login-username').value.trim();
+      const password = document.getElementById('kas-login-password').value.trim();
+      
+      if (!username || !password) {
+        showToast('Login Gagal', 'Username dan password harus diisi.', 'error');
+        return;
+      }
+      
+      const user = validateKasLogin(username, password);
+      
+      if (user) {
+        // Simpan session
+        sessionStorage.setItem('mpm_kas_logged_user', JSON.stringify({
+          id: user.id,
+          username: user.username,
+          role: user.role,
+          nama: user.nama,
+          loginAt: new Date().toISOString()
+        }));
+        
+        // Set active role
+        activeKasRole = user.role;
+        
+        // Tampilkan konten kas
+        showKasMainContent();
+        
+        showToast('Login Berhasil', `Selamat datang, ${user.nama}!`, 'success');
+      } else {
+        showToast('Login Gagal', 'Username atau password salah.', 'error');
+      }
+    }
+
+    function handleKasLogout() {
+      sessionStorage.removeItem('mpm_kas_logged_user');
+      
+      // Navigasi kembali ke beranda
+      navigateToRoute('/', null);
+      
+      showToast('Logout Berhasil', 'Anda telah keluar dari sistem kas.', 'info');
+    }
+
+    function showKasMainContent() {
+      const loginScreen = document.getElementById('kas-login-screen');
+      const mainContent = document.getElementById('kas-main-content');
+      
+      if (loginScreen) loginScreen.classList.add('hidden');
+      if (mainContent) mainContent.classList.remove('hidden');
+      
+      // Update badge role
+      const badge = document.getElementById('kas-logged-role-badge');
+      const loggedUser = getKasLoggedUser();
+      
+      if (badge && loggedUser) {
+        const roleLabel = loggedUser.role === 'admin' ? 'Admin' : 'Anggota';
+        badge.textContent = `${roleLabel} • /kas`;
+      }
+      
+      // Render portal sesuai role
+      renderKasPortal();
+    }
+
+    function getKasLoggedUser() {
+      const userData = sessionStorage.getItem('mpm_kas_logged_user');
+      return userData ? JSON.parse(userData) : null;
+    }
+
+    function checkKasAuthentication() {
+      const loggedUser = getKasLoggedUser();
+      
+      if (loggedUser) {
+        // User sudah login, langsung tampilkan konten
+        activeKasRole = loggedUser.role;
+        showKasMainContent();
+        return true;
+      } else {
+        // Tampilkan login screen
+        const loginScreen = document.getElementById('kas-login-screen');
+        const mainContent = document.getElementById('kas-main-content');
+        
+        if (loginScreen) loginScreen.classList.remove('hidden');
+        if (mainContent) mainContent.classList.add('hidden');
+        
+        // Reset form login
+        const form = document.getElementById('kas-login-form');
+        if (form) form.reset();
+        
+        // Render ulang ikon lucide
+        if (window.lucide) lucide.createIcons();
+        
+        return false;
+      }
+    }
+
     // Key penyimpanan sementara di browser (localStorage).
     // ---------------------------------------------------------
     // PANDUAN INTEGRASI BACKEND (Google Sheets / Apps Script atau Supabase):
@@ -4440,44 +4658,42 @@ Terima kasih atas komitmen dan kedisiplinannya! 🙏`;
     }
 
     // ---------------------------------------------------------
-    // 11. RENDER: PORTAL KAS (ROLE SWITCHER + ANGGOTA + ADMIN)
+    // 11. RENDER: PORTAL KAS (AUTHENTICATED VIEWS)
     // ---------------------------------------------------------
-    function setKasRole(role) {
-      activeKasRole = role === 'admin' ? 'admin' : 'anggota';
-      const btnAnggota = document.getElementById('btn-kas-role-anggota');
-      const btnAdmin = document.getElementById('btn-kas-role-admin');
-      const sectionAnggota = document.getElementById('kas-mode-anggota');
-      const sectionAdmin = document.getElementById('kas-mode-admin');
-
-      if (!btnAnggota || !btnAdmin || !sectionAnggota || !sectionAdmin) return;
-
-      const activeBtnCls = 'flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold bg-gold-500 text-navy-950 shadow-md transition-all';
-      const inactiveBtnCls = 'flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-heading font-bold text-slate-300 hover:text-white transition-all';
-
-      if (activeKasRole === 'anggota') {
-        btnAnggota.className = activeBtnCls;
-        btnAdmin.className = inactiveBtnCls;
-        sectionAnggota.classList.remove('hidden');
-        sectionAdmin.classList.add('hidden');
-      } else {
-        btnAdmin.className = activeBtnCls;
-        btnAnggota.className = inactiveBtnCls;
-        sectionAdmin.classList.remove('hidden');
-        sectionAnggota.classList.add('hidden');
-      }
-
-      renderKasPortal();
-    }
-
     function renderKasPortal() {
       if (!kasState) loadKasState();
+      
+      // Cek autentikasi
+      const loggedUser = getKasLoggedUser();
+      if (!loggedUser) {
+        checkKasAuthentication();
+        return;
+      }
+      
+      // Set active role dari user yang login
+      activeKasRole = loggedUser.role;
+      
       if (!kasState.members.some(m => m.id === activeKasMemberId) && kasState.members.length > 0) {
         activeKasMemberId = kasState.members[0].id;
       }
 
-      renderKasMemberDropdown();
-      renderKasMemberView();
-      renderKasAdminView();
+      // Tampilkan view sesuai role
+      const sectionAnggota = document.getElementById('kas-mode-anggota');
+      const sectionAdmin = document.getElementById('kas-mode-admin');
+      
+      if (sectionAnggota && sectionAdmin) {
+        if (activeKasRole === 'admin') {
+          sectionAnggota.classList.add('hidden');
+          sectionAdmin.classList.remove('hidden');
+          renderKasAdminView();
+        } else {
+          sectionAdmin.classList.add('hidden');
+          sectionAnggota.classList.remove('hidden');
+          renderKasMemberDropdown();
+          renderKasMemberView();
+        }
+      }
+      
       if (window.lucide) lucide.createIcons();
     }
 
@@ -7041,6 +7257,9 @@ Terima kasih atas komitmen dan kedisiplinannya! 🙏`;
     // ---------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       try {
+        // Inisialisasi database user kas
+        initKasUserDatabase();
+        
         loadKasState();
         loadAbsenState();
         loadAbsenSession();
